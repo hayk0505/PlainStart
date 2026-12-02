@@ -14,7 +14,7 @@ using PlainStart.UI;
 namespace PlainStart.HelpPictures;
 
 /// <summary>Each help picture: what is shown, and what is ringed and numbered.</summary>
-sealed class Shots(string outDir)
+sealed partial class Shots(string outDir, string showcaseDir)
 {
     /// <summary>Windows' own apps only: nothing that says what the user has installed.</summary>
     static readonly string[] SampleApps =
@@ -30,6 +30,7 @@ sealed class Shots(string outDir)
     static readonly Brush WindowBackdrop = Solid(0x20, 0x20, 0x20);
 
     readonly Dictionary<string, string> _keys = new(StringComparer.OrdinalIgnoreCase);
+    List<AppEntry> _apps = [];
     AppServices _services = null!;
     MenuModel _model = null!;
     MenuWindow _menu = null!;
@@ -47,6 +48,7 @@ sealed class Shots(string outDir)
         Settings();
         ExplorerDiagram();
         TrayDiagram();
+        Showcase(showcaseDir);
     }
 
     string Out(string name) => System.IO.Path.Combine(outDir, name + ".png");
@@ -58,36 +60,15 @@ sealed class Shots(string outDir)
         // Real entries for Windows' own apps, so the icons are the real ones.
         // Only Windows' own entries: at the top level or in Windows' folders. Another program's
         // shortcut with the same name (e.g. a "Settings" in some app's folder) must not be used.
-        var apps = AppCatalogLoader.Load().Index.Apps
+        _apps = AppCatalogLoader.Load().Index.Apps
             .Where(a => a.Kind == AppEntryKind.App && SampleApps.Contains(a.DisplayName, StringComparer.OrdinalIgnoreCase)
                         && (a.Folder is null || WindowsFolders.Contains(a.Folder)))
             .GroupBy(a => a.DisplayName, StringComparer.OrdinalIgnoreCase)
             .Select(g => g.OrderByDescending(a => a.IsPackaged).First())
             .ToList();
-        foreach (var app in apps)
+        foreach (var app in _apps)
             _keys[app.DisplayName] = app.Key;
-        Console.WriteLine($"Sample apps found: {apps.Count} of {SampleApps.Length}");
-
-        var layout = new LayoutDocument
-        {
-            Groups =
-            [
-                Group("work", "Work", 0, 0, 0, "Notepad", "Calculator", "Paint", "Photos", "Sticky Notes"),
-                Group("tools", "Tools", 0, 0, 1, "Terminal", "Task Manager", "Control Panel", "Settings"),
-                Group("web", "Web", 0, 1, 0, "Microsoft Edge", "Microsoft Store", "Weather"),
-                new GroupModel { Id = "folders", Name = "Folders", Page = 0, Column = 1, Order = 1, Tiles = [@"C:\Windows", @"C:\Users\Public"] },
-                Group("more", "More", 1, 0, 0, "Clock", "Snipping Tool", "Camera"),
-            ],
-        };
-        var usage = new UsageData();
-        var now = DateTimeOffset.Now;
-        foreach (var (name, launches) in new[] { ("File Explorer", 4), ("Notepad", 3), ("Microsoft Edge", 2), ("Calculator", 1) })
-        {
-            if (_keys.TryGetValue(name, out var key))
-                for (var i = 0; i < launches; i++)
-                    UsageRules.RecordLaunch(usage, key, now.AddMinutes(-5 * i - 1));
-        }
-        _model = new MenuModel(layout, usage, new AppCatalogIndex(apps));
+        Console.WriteLine($"Sample apps found: {_apps.Count} of {SampleApps.Length}");
 
         // The user's settings object, changed in memory only (never saved) to neutral values.
         _services = new AppServices();
@@ -103,7 +84,33 @@ sealed class Shots(string outDir)
         s.ShowPinInExplorer = true;
         s.HelpSeen = true; // no first-open pointer in the pictures
 
-        _menu = new MenuWindow(_services) { Left = -32000, Top = 0, Width = 980, Height = 500, ShowActivated = false };
+        ShowMenu(new LayoutDocument
+        {
+            Groups =
+            [
+                Group("work", "Work", 0, 0, 0, "Notepad", "Calculator", "Paint", "Photos", "Sticky Notes"),
+                Group("tools", "Tools", 0, 0, 1, "Terminal", "Task Manager", "Control Panel", "Settings"),
+                Group("web", "Web", 0, 1, 0, "Microsoft Edge", "Microsoft Store", "Weather"),
+                new GroupModel { Id = "folders", Name = "Folders", Page = 0, Column = 1, Order = 1, Tiles = [@"C:\Windows", @"C:\Users\Public"] },
+                Group("more", "More", 1, 0, 0, "Clock", "Snipping Tool", "Camera"),
+            ],
+        }, 980, 500);
+    }
+
+    /// <summary>Opens an off-screen menu with <paramref name="layout"/>, the sample apps and a little usage.</summary>
+    void ShowMenu(LayoutDocument layout, double width, double height)
+    {
+        var usage = new UsageData();
+        var now = DateTimeOffset.Now;
+        foreach (var (name, launches) in new[] { ("File Explorer", 4), ("Notepad", 3), ("Microsoft Edge", 2), ("Calculator", 1) })
+        {
+            if (_keys.TryGetValue(name, out var key))
+                for (var i = 0; i < launches; i++)
+                    UsageRules.RecordLaunch(usage, key, now.AddMinutes(-5 * i - 1));
+        }
+        _model = new MenuModel(layout, usage, new AppCatalogIndex(_apps));
+
+        _menu = new MenuWindow(_services) { Left = -32000, Top = 0, Width = width, Height = height, ShowActivated = false };
         _menu.InitializeContent(_model, _services.Icons);
         _menu.Show();
         Program.Pump(3000);

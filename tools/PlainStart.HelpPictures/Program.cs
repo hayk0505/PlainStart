@@ -5,16 +5,18 @@ using PlainStart.UI;
 namespace PlainStart.HelpPictures;
 
 /// <summary>
-/// Writes the "How to use PlainStart" pictures into src/PlainStart/Help (or the folder given as the
-/// first argument). Uses sample content only and never writes to PlainStart's data folder. While it
-/// runs, menus open on screen for a moment while they are captured.
+/// Writes the "How to use PlainStart" pictures into src/PlainStart/Help and the README's pictures
+/// into docs/images (or the folders given as the first and second arguments). Uses sample content
+/// only and never writes to PlainStart's data folder. While it runs, menus open on screen for a
+/// moment while they are captured.
 /// </summary>
 static class Program
 {
     [STAThread]
     static int Main(string[] args)
     {
-        var outDir = args.Length > 0 ? Path.GetFullPath(args[0]) : DefaultOutputFolder();
+        var outDir = args.Length > 0 ? Path.GetFullPath(args[0]) : Path.Combine(RepositoryFolder(), "src", "PlainStart", "Help");
+        var showcaseDir = args.Length > 1 ? Path.GetFullPath(args[1]) : Path.Combine(RepositoryFolder(), "docs", "images");
         Directory.CreateDirectory(outDir);
         Console.WriteLine($"Writing help pictures to {outDir}");
 
@@ -26,7 +28,7 @@ static class Program
         var code = 0;
         try
         {
-            new Shots(outDir).All();
+            new Shots(outDir, showcaseDir).All();
         }
         catch (Exception ex)
         {
@@ -38,15 +40,15 @@ static class Program
         return code;
     }
 
-    /// <summary>src/PlainStart/Help in the repository this tool was built from.</summary>
-    static string DefaultOutputFolder()
+    /// <summary>The repository this tool was built from.</summary>
+    static string RepositoryFolder()
     {
         for (var dir = new DirectoryInfo(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
         {
             if (File.Exists(Path.Combine(dir.FullName, "PlainStart.sln")))
-                return Path.Combine(dir.FullName, "src", "PlainStart", "Help");
+                return dir.FullName;
         }
-        throw new InvalidOperationException("PlainStart.sln not found above the tool; pass the output folder.");
+        throw new InvalidOperationException("PlainStart.sln not found above the tool; pass the output folders.");
     }
 
     /// <summary>Lets queued work (layout, rendering, icons arriving) run for a while.</summary>

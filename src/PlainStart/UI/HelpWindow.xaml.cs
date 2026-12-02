@@ -8,9 +8,9 @@ namespace PlainStart.UI;
 
 /// <summary>
 /// "How to use PlainStart": one scrollable page, a section per topic, with pictures whose numbered
-/// callouts (①②③) the text refers to. Keep it in step with the README's "Using it"; after a change
-/// to the look, redraw the pictures (scripts\make-help-pictures.ps1). In the text, **double
-/// asterisks** mark the names of keys and commands.
+/// callouts (①②③) the text refers to. Keep it in step with docs/guide.md (same topics and words);
+/// after a change to the look, redraw the pictures (scripts\make-help-pictures.ps1). In the text,
+/// **double asterisks** mark the names of keys and commands.
 /// </summary>
 public partial class HelpWindow : Window
 {

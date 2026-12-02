@@ -16,7 +16,7 @@ enum BadgeAt { TopLeft, Left, Below }
 sealed class Picture
 {
     const double Scale = 2;          // pictures are drawn at 192 DPI
-    const double Pad = 28;           // transparent margin, so badges beside or near an edge stay whole
+    const double DefaultPad = 28;    // transparent margin, so badges beside or near an edge stay whole
     const double BadgeRadius = 11;
     static readonly Brush Accent = Frozen(new SolidColorBrush(Color.FromRgb(0x4C, 0xC2, 0xFF)));
     static readonly Brush BadgeText = Frozen(new SolidColorBrush(Color.FromRgb(0x10, 0x10, 0x10)));
@@ -28,10 +28,12 @@ sealed class Picture
     readonly Visual _root;
     readonly Brush? _backdrop;
     readonly double _corner;
+    readonly double _pad;
     readonly List<Action<DrawingContext>> _marks = [];
 
-    Picture(BitmapSource image, Rect area, Visual root, Brush? backdrop, double corner)
+    Picture(BitmapSource image, Rect area, Visual root, Brush? backdrop, double corner, double pad)
     {
+        _pad = pad;
         _image = image;
         _area = area;
         _root = root;
@@ -40,7 +42,7 @@ sealed class Picture
     }
 
     /// <summary>Captures <paramref name="root"/> (or the <paramref name="crop"/> part of it, in its coordinates).</summary>
-    public static Picture Of(FrameworkElement root, Rect? crop = null, Brush? backdrop = null, double corner = 0)
+    public static Picture Of(FrameworkElement root, Rect? crop = null, Brush? backdrop = null, double corner = 0, double pad = DefaultPad)
     {
         root.UpdateLayout();
         // Rendering an element draws it at its offset inside its parent (its margin, alignment),
@@ -59,14 +61,17 @@ sealed class Picture
             Math.Min(full.PixelHeight - top, (int)Math.Ceiling(area.Height * Scale)));
         var cropped = new CroppedBitmap(full, pixels);
         cropped.Freeze();
-        return new Picture(cropped, area, root, backdrop, corner);
+        return new Picture(cropped, area, root, backdrop, corner, pad);
     }
+
+    /// <summary>The capture itself (see-through where the element is), at twice the size, without marks.</summary>
+    public BitmapSource Image => _image;
 
     /// <summary>Where <paramref name="element"/> is in the finished picture.</summary>
     public Rect BoundsOf(FrameworkElement element)
     {
         var bounds = element.TransformToAncestor(_root).TransformBounds(new Rect(element.RenderSize));
-        bounds.Offset(Pad - _area.X, Pad - _area.Y);
+        bounds.Offset(_pad - _area.X, _pad - _area.Y);
         return bounds;
     }
 
@@ -135,11 +140,11 @@ sealed class Picture
 
     public void Save(string path)
     {
-        var size = new Size(_area.Width + 2 * Pad, _area.Height + 2 * Pad);
+        var size = new Size(_area.Width + 2 * _pad, _area.Height + 2 * _pad);
         var visual = new DrawingVisual();
         using (var dc = visual.RenderOpen())
         {
-            var rect = new Rect(Pad, Pad, _area.Width, _area.Height);
+            var rect = new Rect(_pad, _pad, _area.Width, _area.Height);
             var clip = new RectangleGeometry(rect, _corner, _corner);
             dc.PushClip(clip);
             if (_backdrop is not null)
