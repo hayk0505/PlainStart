@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.22621.0</SupportedOSPlatformVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- The exe's icon: File Explorer, the setup, Installed apps, "Pin to PlainStart" and the
+         title bars of PlainStart's windows all show it. 16–256 px, made from docs/icon/PlainStart-1024.png. -->
+    <ApplicationIcon>PlainStart.ico</ApplicationIcon>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>PlainStart</RootNamespace>
+    <AssemblyName>PlainStart</AssemblyName>
+    <Version>1.0.0</Version>
+    <!-- WPF reads DPI awareness from the manifest; the WinForms analyzer warning does not apply -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PlainStart.Core\PlainStart.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Pictures for "How to use PlainStart", drawn by tools/PlainStart.HelpPictures. -->
+    <Resource Include="Help\*.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The same icon for the tray, read at the tray's size (TrayIcon.LoadIcon). -->
+    <EmbeddedResource Include="PlainStart.ico" LogicalName="PlainStart.ico" />
+  </ItemGroup>
+
+</Project>

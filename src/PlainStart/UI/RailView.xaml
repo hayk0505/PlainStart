@@ -1,0 +1,8 @@
+<UserControl x:Class="PlainStart.UI.RailView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel LastChildFill="False">
+        <StackPanel x:Name="BottomItems" DockPanel.Dock="Bottom" />
+        <StackPanel x:Name="TopItems" DockPanel.Dock="Top" />
+    </DockPanel>
+</UserControl>

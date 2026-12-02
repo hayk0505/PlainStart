@@ -1,0 +1,21 @@
+<UserControl x:Class="PlainStart.UI.GroupsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="Transparent">
+    <UserControl.Resources>
+        <Style TargetType="ScrollBar" BasedOn="{StaticResource ThinScrollBar}" />
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Focusable="False">
+            <StackPanel x:Name="Columns" Orientation="Horizontal" Margin="29,18,8,12" VerticalAlignment="Top" />
+        </ScrollViewer>
+        <!-- ‹ • ● › : one dot per page, shown with two or more pages. -->
+        <StackPanel x:Name="Pager" Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center"
+                    Margin="0,2,0,10" Visibility="Collapsed" />
+    </Grid>
+</UserControl>

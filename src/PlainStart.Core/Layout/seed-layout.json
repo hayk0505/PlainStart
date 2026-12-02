@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "essentials", "name": "Essentials", "column": 0, "order": 0,
+      "tiles": [
+        "Microsoft.WindowsCalculator_8wekyb3d8bbwe!App"
+      ]
+    }
+  ]
+}

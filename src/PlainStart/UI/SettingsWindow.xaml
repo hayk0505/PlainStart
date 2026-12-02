@@ -1,0 +1,40 @@
+<Window x:Class="PlainStart.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PlainStart settings"
+        Width="460" SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="{StaticResource TextFont}">
+    <StackPanel Margin="24,20,24,24">
+        <TextBlock Text="PlainStart" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,4" />
+        <TextBlock Text="A Start menu that runs as you: no drivers, no services, nothing loaded into Explorer."
+                   TextWrapping="Wrap" Opacity="0.75" Margin="0,0,0,18" />
+
+        <CheckBox x:Name="StartWithWindows" Content="Start PlainStart when I sign in" Margin="0,0,0,10" />
+        <CheckBox x:Name="WinKey" Content="Open with the Win key (and Ctrl+Esc)" Margin="0,0,0,10" />
+        <CheckBox x:Name="StartButton" Content="Open with the taskbar Start button" Margin="0,0,0,10" />
+        <CheckBox x:Name="PinInExplorer" Content="Show &quot;Pin to PlainStart&quot; in Explorer (Show more options)" Margin="0,0,0,18" />
+
+        <TextBlock Text="Open the menu along the taskbar" Margin="0,0,0,6" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+            <RadioButton x:Name="PositionLeft" Content="Left" GroupName="Position" Margin="0,0,20,0" />
+            <RadioButton x:Name="PositionCenter" Content="Center" GroupName="Position" Margin="0,0,20,0" />
+            <RadioButton x:Name="PositionRight" Content="Right" GroupName="Position" />
+        </StackPanel>
+
+        <TextBlock Text="Tiles per group row" Margin="0,0,0,4" />
+        <DockPanel Margin="0,0,0,20">
+            <TextBlock x:Name="TilesValue" DockPanel.Dock="Right" Width="24" TextAlignment="Right" VerticalAlignment="Center" />
+            <Slider x:Name="TilesPerRow" Minimum="4" Maximum="8" TickFrequency="1" IsSnapToTickEnabled="True" />
+        </DockPanel>
+
+        <TextBlock Text="Background image" Margin="0,0,0,6" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+            <Button x:Name="ChooseBackground" Content="Choose image…" Padding="12,6" Margin="0,0,8,0" />
+            <Button x:Name="RemoveBackground" Content="Remove" Padding="12,6" />
+        </StackPanel>
+
+        <Button x:Name="Exit" Content="Exit PlainStart" HorizontalAlignment="Left" Padding="12,6" />
+    </StackPanel>
+</Window>

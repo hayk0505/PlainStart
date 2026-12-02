@@ -1,0 +1,25 @@
+<Window x:Class="PlainStart.UI.PinWebsiteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Pin website"
+        Width="420" SizeToContent="Height"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="{StaticResource TextFont}">
+    <StackPanel Margin="24,20,24,24">
+        <TextBlock Text="Website address" Margin="0,0,0,6" />
+        <TextBox x:Name="Address" />
+        <TextBlock x:Name="AddressError" Text="Enter a web address, like example.com" Foreground="#FFFF99A4"
+                   FontSize="12" Margin="0,4,0,0" Visibility="Collapsed" />
+
+        <TextBlock Text="Name" Margin="0,16,0,6" />
+        <TextBox x:Name="NameBox" />
+        <TextBlock Text="Leave it empty to use the site's address." FontSize="12" Opacity="0.6" Margin="0,4,0,0" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="PinButton" Content="Pin" IsDefault="True" Padding="20,6" Margin="0,0,8,0" />
+            <Button Content="Cancel" IsCancel="True" Padding="16,6" />
+        </StackPanel>
+    </StackPanel>
+</Window>

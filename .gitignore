@@ -1,0 +1,28 @@
+# Build output
+bin/
+obj/
+dist/
+TestResults/
+*.binlog
+
+# Editors and tools
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.superpowers/
+
+# Logs and scratch
+*.log
+*.tmp
+*.bak
+
+# Investigation scripts at the top of a working copy; not part of PlainStart
+/*.ps1
+
+# Local development notes; not part of the repository
+/docs/decisions.md
+/docs/2026-11-25-plainstart-design.md
+/docs/superpowers/
+/docs/screenshots/
