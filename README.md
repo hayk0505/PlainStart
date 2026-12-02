@@ -32,21 +32,22 @@ A new install starts with one group, **Essentials**, holding Calculator.
 ## Requirements
 
 - Windows 11, x64.
-- To build it: the [.NET 10 SDK](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.10`).
+- To build it yourself: the [.NET 10 SDK](https://dotnet.microsoft.com/download) (`winget install Microsoft.DotNet.SDK.10`).
 
 ## Install
 
-Build the setup once:
+**[Download PlainStart-Setup.exe](https://github.com/hayk0505/PlainStart/releases/latest)** from the
+latest release. It is one self-contained file (about 80 MB, .NET included): double-click it in File
+Explorer and press OK. PlainStart is installed for your user account, starts when you sign in, and
+appears in **Settings → Apps → Installed apps** (uninstall it there). Running a newer setup later
+updates PlainStart and keeps your layout and settings.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-setup.ps1
-```
-
-`dist\PlainStart-Setup.exe` is one self-contained file (about 80 MB, .NET included). Double-click it
-in File Explorer and press OK: PlainStart is installed for your user account, starts when you sign
-in, and appears in **Settings → Apps → Installed apps** (uninstall it there). Running a newer setup
-later updates PlainStart and keeps your layout and settings.
-
+- **Windows may warn you,** because PlainStart isn't code-signed. SmartScreen ("Windows protected
+  your PC"): click **More info → Run anyway**. Smart App Control: see below.
+- **Or build the setup yourself** from this repository (it lands in `dist\PlainStart-Setup.exe`):
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-setup.ps1
+  ```
 - `PlainStart-Setup.exe --quiet` installs without dialogs.
 - **Keep your layout on another PC:** copy `settings.json` and `layout.json` from
   `%LOCALAPPDATA%\PlainStart` into the same folder as `PlainStart-Setup.exe`; on a PC without
